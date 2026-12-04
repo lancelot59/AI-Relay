@@ -1,0 +1,28 @@
+
+{
+  "manifest_version": 3,
+  "name": "AI Relay",
+  "version": "0.1.0",
+  "description": "Share conversations between AI platforms.",
+  "permissions": [
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "src/content/detector.ts"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
